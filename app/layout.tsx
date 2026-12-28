@@ -6,8 +6,8 @@ import SiteFooter from "@/components/SiteFooter";
 import IntroAnimation from "@/components/IntroAnimation";
 import ChatWidget from "@/components/ChatWidget";
 import JsonLd from "@/components/JsonLd";
-
-const SITE_URL = "https://www.virajagronaturals.com";
+import { pageMetadata } from "@/lib/metadata";
+import { CIN, EXPORT_EMAIL, GSTIN, LEGAL_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -25,31 +25,16 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Viraj Agro Naturals | Premium Indian Moringa Exporter",
-    template: "%s | Viraj Agro Naturals",
-  },
-  description:
-    "Viraj Agro Naturals is a specialized exporter of premium moringa products from India — sustainably sourced, carefully processed and export-ready for global markets. APEDA, FSSAI and IEC certified.",
-  keywords: [
-    "moringa exporter",
-    "moringa leaf powder",
-    "moringa dried leaves",
-    "moringa tea cut",
-    "moringa capsules",
-    "bulk moringa supply",
-    "India moringa export",
-    "moringa oleifera exporter",
-    "APEDA certified moringa",
-    "private label moringa",
-  ],
+  ...pageMetadata({
+    title: "Moringa Leaf Powder Supplier from India",
+    description:
+      "Moringa sourcing and export from India. Quality-checked sourcing, export documentation and shipping support for global buyers.",
+    path: "/",
+  }),
   authors: [{ name: "Viraj Agro Naturals" }],
   creator: "Viraj Agro Naturals",
   publisher: "Viraj Agro Naturals",
   applicationName: "Viraj Agro Naturals",
-  alternates: {
-    canonical: "/",
-  },
   icons: { icon: "/images/logos.png" },
   robots: {
     index: true,
@@ -62,32 +47,11 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  openGraph: {
-    title: "Viraj Agro Naturals | Premium Indian Moringa Exporter",
-    description:
-      "Premium moringa products exported globally — sustainably sourced, carefully processed, export-ready. APEDA, FSSAI and IEC certified.",
-    url: SITE_URL,
-    siteName: "Viraj Agro Naturals",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/images/moringa-hero.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Viraj Agro Naturals — premium Indian moringa products",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Viraj Agro Naturals | Premium Indian Moringa Exporter",
-    description:
-      "Premium moringa products exported globally — sustainably sourced, carefully processed, export-ready.",
-    images: ["/images/moringa-hero.jpg"],
-  },
   category: "Agriculture & Export",
 };
+
+// Rebuild pages daily so the copyright year updates by itself.
+export const revalidate = 86400;
 
 export default function RootLayout({
   children,
@@ -98,16 +62,17 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
-    name: "Viraj Agro Naturals",
-    legalName: "Viraj Agro Naturals Private Limited",
+    name: SITE_NAME,
+    legalName: LEGAL_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo.png`,
-    image: `${SITE_URL}/images/moringa-hero.jpg`,
+    image: `${SITE_URL}/images/moringa-powder.jpg`,
     description:
-      "Specialized exporter of premium moringa products from India — sustainably sourced, carefully processed and export-ready for global markets.",
-    email: "export@virajagronaturals.in",
+      "Indian export trading company for moringa products. We source from manufacturers whose licences and certificates we verify.",
+    email: EXPORT_EMAIL,
     telephone: "+91-8737958006",
-    taxID: "9AAMCV0085D1Z8",
+    ...(GSTIN && { taxID: GSTIN }),
+    ...(CIN && { identifier: CIN }),
     foundingDate: "2025",
     knowsAbout: ["Moringa Export", "Moringa Oleifera Products", "Agricultural Commodity Export"],
     areaServed: "Worldwide",
@@ -123,7 +88,7 @@ export default function RootLayout({
       "@type": "ContactPoint",
       telephone: "+91-8737958006",
       contactType: "sales",
-      email: "export@virajagronaturals.in",
+      email: EXPORT_EMAIL,
       areaServed: "Worldwide",
       availableLanguage: ["English", "Hindi"],
     },

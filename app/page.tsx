@@ -4,77 +4,73 @@ import {
   Shield,
   FileText,
   FileCheck,
-  Globe,
-  ArrowRight,
   WhatsApp,
   ShieldCheck,
   CheckCircle,
-  Truck,
-  TrendingUp,
   Package,
   FlaskConical,
-  Droplet,
   User,
   type IconProps,
 } from "@/components/Icons";
+import { driedLeaves, powder, teaCut } from "@/lib/products";
+import { founder, LAB_REPORT_EVERY_BATCH, MOQ_KG, WHATSAPP_HREF } from "@/lib/site";
 
-const btnGreen =
-  "inline-flex items-center gap-2 bg-brand-accent text-white px-6 py-[0.8rem] rounded-[10px] font-semibold text-[0.95rem] hover:bg-brand-light transition-colors";
 const btnOutline =
   "inline-flex items-center gap-2 bg-white text-brand-deep border-[1.5px] border-[#E6E8E0] px-6 py-[0.8rem] rounded-[10px] font-semibold text-[0.95rem] hover:bg-brand-cream transition-colors";
 
 type Feature = { Icon: (p: IconProps) => JSX.Element; label: string };
 
 const heroFeatures: Feature[] = [
-  { Icon: Leaf, label: "100% Pure and Natural" },
-  { Icon: Shield, label: "Export Quality Products" },
-  { Icon: FileText, label: "International Standards" },
-  { Icon: Globe, label: "Global Shipping Worldwide" },
+  { Icon: ShieldCheck, label: "Verified manufacturers" },
+  ...(LAB_REPORT_EVERY_BATCH ? [{ Icon: FlaskConical, label: "Lab report before dispatch" }] : []),
+  { Icon: FileText, label: "Export documentation support" },
+  { Icon: Package, label: "Bulk and private label" },
 ];
 
-const certItems: Feature[] = [
-  { Icon: ShieldCheck, label: "APEDA Certified" },
-  { Icon: CheckCircle, label: "FSSAI Registered" },
-  { Icon: Globe, label: "IEC Certified" },
+const badges: Feature[] = [
+  { Icon: ShieldCheck, label: "IEC Registered Exporter" },
+  { Icon: CheckCircle, label: "GST Registered Company" },
   { Icon: FileText, label: "Export Documentation Support" },
-  { Icon: Truck, label: "Global Shipping Worldwide" },
+  { Icon: Package, label: "Samples on Request" },
 ];
 
 const whyCards: { Icon: (p: IconProps) => JSX.Element; title: string; desc: string }[] = [
-  { Icon: Leaf, title: "Naturally Nutrient-Dense", desc: "Rich in vitamins, minerals, amino acids and antioxidants." },
-  { Icon: TrendingUp, title: "Growing Global Demand", desc: "Moringa is trusted worldwide in wellness, nutrition and food industries." },
-  { Icon: ShieldCheck, title: "Sustainably Sourced", desc: "Carefully sourced from the best moringa farms in India." },
-  { Icon: CheckCircle, title: "Export Quality", desc: "Hygienically processed and packed to meet international standards." },
-  { Icon: Package, title: "Bulk Supply Available", desc: "Consistent quality with custom packaging for bulk orders." },
-  { Icon: FileCheck, title: "Proper Certification & Documentation", desc: "Complete export documentation with APEDA, FSSAI and IEC compliance." },
-  { Icon: FlaskConical, title: "Lab Tested", desc: "Accredited laboratory testing for purity, safety and quality assurance." },
+  { Icon: FileText, title: "Nutrient Data on Request", desc: "Full nutrient values are given in the lab report (COA)." },
+  { Icon: Leaf, title: "Used in Food and Beverage", desc: "Moringa leaf powder is used in food, beverage and nutrition products." },
+  { Icon: ShieldCheck, title: "Verified Suppliers", desc: "We check each manufacturer's licences and certificates before we buy." },
+  { Icon: CheckCircle, title: "Packed to Your Specification", desc: "Packing and labelling are agreed with the buyer before production." },
+  { Icon: Package, title: "Bulk Supply", desc: "Standard 25 kg packing. Custom packing on request." },
+  { Icon: FileCheck, title: "Export Documentation", desc: "Invoice, packing list, certificate of origin, phytosanitary certificate and lab report arranged for each order." },
+  ...(LAB_REPORT_EVERY_BATCH
+    ? [{ Icon: FlaskConical, title: "Lab Report", desc: "Lab report from an accredited laboratory provided for each batch." }]
+    : []),
 ];
 
-type Product = { title: string; desc: string; img: string; href: string };
-
-const products: Product[] = [
-  { title: "Moringa Leaf Powder", desc: "Fine powder, rich green color, 100% pure.", img: "/images/moringa-powder.png", href: "/products/moringa-powder" },
-  { title: "Moringa Dried Leaves", desc: "Carefully dried moringa leaves, high quality.", img: "/images/Moringa%20Dried%20Leaves.jpg", href: "/products/moringa-dried-leaves" },
-  { title: "Moringa Tea Cut", desc: "Premium tea cut for infusions and blends.", img: "/images/Moringa%20Tea%20Cut.jpg", href: "/products/moringa-tea-cut" },
-  { title: "Moringa Capsules", desc: "Convenient, nutrient-dense capsules for daily wellness.", img: "/images/moringa-capsule.png", href: "/products/moringa-capsule" },
-  { title: "Custom Packaging", desc: "Bulk orders with private label & custom packaging.", img: "/images/packaging.jpg", href: "/contact" },
+const productCards = [
+  ...[powder, driedLeaves, teaCut].map((p) => ({
+    title: p.name,
+    desc: p.tagline,
+    img: p.image,
+    alt: p.imageAlt,
+    href: `/products/${p.slug}`,
+  })),
+  { title: "Custom Packaging", desc: "Private label and custom packing on request.", img: "/images/packaging.jpg", alt: "Bulk bags on warehouse racks", href: "/contact" },
 ];
-
 
 const qaItems: Feature[] = [
-  { Icon: FileCheck, label: "Hygienically Processed" },
-  { Icon: FlaskConical, label: "Lab Testing Available" },
-  { Icon: Droplet, label: "Moisture Controlled" },
-  { Icon: Package, label: "Custom Packaging" },
-  { Icon: Globe, label: "International Compliance" },
+  { Icon: ShieldCheck, label: "Verified Manufacturers" },
+  { Icon: FlaskConical, label: "Lab Report Before Dispatch" },
+  { Icon: FileCheck, label: "Specification Agreed With Buyer" },
+  { Icon: Package, label: "Custom Packing" },
+  { Icon: FileText, label: "Export Documents" },
 ];
 
 const bulkPoints = [
-  "Bulk Export Orders",
-  "Private Label & Custom Packaging",
-  "Competitive MOQ",
-  "International Shipping Support",
-  "Complete Documentation Support",
+  "Bulk export orders",
+  "Private label and custom packing (on request)",
+  ...(MOQ_KG ? [`MOQ: ${MOQ_KG} kg`] : []),
+  "Shipping through our freight partners",
+  "Documentation support",
 ];
 
 function SectionHeading({ title, light = false }: { title: string; light?: boolean }) {
@@ -93,11 +89,11 @@ export default function HomePage() {
       <section id="top" className="bg-white pt-16 pb-14">
         <div className="mx-auto max-w-[1200px] px-5 grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 items-center">
           <div className="order-2 lg:order-1">
-            <h1 className="text-[2.5rem] sm:text-[3rem] lg:text-[3.8rem] font-extrabold leading-[1.1] tracking-[-0.02em] text-brand-deep">
-              Premium Indian<br />Moringa Exporter
+            <h1 className="text-[2.5rem] sm:text-[3rem] lg:text-[3.4rem] font-extrabold leading-[1.1] tracking-[-0.02em] text-brand-deep">
+              Moringa Sourcing and Export from India
             </h1>
             <p className="mt-[18px] text-gray-500 text-lg max-w-[30rem]">
-              Sustainably sourced. Carefully processed. Export-ready moringa products for global markets.
+              Quality-checked sourcing, export documentation and shipping support for global buyers.
             </p>
             <div className="w-[56px] h-[3px] bg-brand-light rounded-full my-[22px]" />
 
@@ -113,7 +109,7 @@ export default function HomePage() {
             </div>
 
             <div className="flex flex-wrap gap-[14px]">
-              <a href="https://wa.me/918737958006" target="_blank" rel="noopener noreferrer" className={btnOutline}>
+              <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={btnOutline}>
                 WhatsApp Us <WhatsApp size={18} />
               </a>
             </div>
@@ -123,17 +119,17 @@ export default function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/moringa-powder.jpg"
-              alt="Premium Moringa Leaf Powder — wooden bowl of green powder with fresh moringa leaves"
+              alt="Moringa leaf powder in a bowl"
               className="w-full h-full object-cover object-top"
             />
           </div>
         </div>
       </section>
 
-      {/* ============ CERTIFICATION STRIP ============ */}
+      {/* ============ BADGE STRIP ============ */}
       <div className="bg-brand-band text-white">
         <div className="mx-auto max-w-[1200px] px-5 py-5 flex flex-wrap justify-between gap-[18px]">
-          {certItems.map(({ Icon, label }) => (
+          {badges.map(({ Icon, label }) => (
             <div key={label} className="flex items-center gap-3 text-[0.95rem] font-medium">
               <Icon size={26} /> {label}
             </div>
@@ -148,12 +144,9 @@ export default function HomePage() {
           <div>
             <h2 className="text-[1.8rem] font-bold text-brand-deep mb-[18px]">About Viraj Agro Naturals</h2>
             <p className="text-gray-500 text-base mb-[14px]">
-              Viraj Agro Naturals is a specialized exporter of premium moringa products from India. We are committed
-              to quality, transparency and long-term relationships with our global buyers.
-            </p>
-            <p className="text-gray-500 text-base mb-[14px]">
-              With strong sourcing networks, modern processing and export expertise, we ensure consistent quality,
-              timely shipments and complete documentation support.
+              Viraj Agro Naturals Pvt. Ltd. is an Indian export trading company for moringa products. We source from
+              manufacturers whose licences and certificates we verify, agree the specification with the buyer, arrange
+              testing, and handle export documentation and shipping.
             </p>
             <div className="bg-brand-cream border border-brand-deep/[0.08] rounded-xl p-[18px] mt-1.5 flex gap-[14px]">
               <div className="w-[38px] h-[38px] rounded-full bg-brand-light text-white flex items-center justify-center shrink-0">
@@ -161,26 +154,23 @@ export default function HomePage() {
               </div>
               <div>
                 <h4 className="text-base font-bold text-brand-deep mb-1.5">
-                  Founded by Professionals with Global Industry Experience
+                  About the Founder
                 </h4>
-                <p className="text-sm text-gray-500 mb-2">
-                  Our founder brings years of international operational experience from the Merchant Navy, ensuring
-                  discipline, reliability and a global approach to business.
+                <p className="text-sm text-gray-500">
+                  {founder.name} leads Viraj Agro Naturals. A career in the Merchant Navy gave hands-on experience of
+                  international shipping and logistics.{founder.experience && ` ${founder.experience}`}
                 </p>
-                <svg className="h-[30px] text-brand-deep" viewBox="0 0 160 40" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-                  <path d="M5 28c8-10 14 6 20-2s8-16 12-10-2 22 6 18 10-20 16-14-2 18 6 16 12-14 18-10 10 10 18 4 20-14 26-10" />
-                </svg>
               </div>
             </div>
           </div>
 
-          {/* Truck image */}
+          {/* Product image */}
           <div className="relative rounded-[14px] overflow-hidden shadow-[0_10px_25px_-12px_rgba(20,83,45,0.25)] lg:h-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/viraj-truck.png"
-              alt="Viraj Agro Naturals branded truck"
-              className="w-full aspect-[4/3] object-cover object-top lg:aspect-auto lg:h-full"
+              src="/images/moringa-powder.png"
+              alt="Moringa leaves and moringa leaf powder in a bowl"
+              className="w-full aspect-[4/3] object-cover object-right lg:aspect-auto lg:h-full"
             />
             <div className="absolute bottom-0 left-0 right-0 h-14 bg-gradient-to-t from-white to-transparent pointer-events-none" />
           </div>
@@ -195,25 +185,25 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <p className="text-sm text-gray-500 mt-[14px]">Serious bulk inquiries only.</p>
+            <p className="text-sm text-gray-500 mt-[14px]">Samples available on request.</p>
           </div>
         </div>
       </section>
 
-      {/* ============ WHY MORINGA ============ */}
+      {/* ============ WHY US ============ */}
       <section className="bg-white py-[70px]">
         <div className="mx-auto max-w-[1360px] px-5">
           <SectionHeading title="Why Us?" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-[18px]">
+          <div className="flex flex-wrap justify-center gap-[18px]">
             {whyCards.map(({ Icon, title, desc }) => (
               <div
                 key={title}
-                className="bg-brand-cream border border-brand-deep/[0.06] rounded-[14px] p-[44px_18px] text-center transition hover:-translate-y-1 hover:shadow-md flex flex-col"
+                className="bg-brand-cream border border-brand-deep/[0.06] rounded-[14px] p-[44px_18px] text-center transition hover:-translate-y-1 hover:shadow-md flex flex-col w-full sm:w-[calc(50%-9px)] lg:w-[calc(33.333%-12px)] xl:w-[calc(25%-14px)]"
               >
                 <div className="text-brand-deep flex justify-center mb-[22px]">
                   <Icon size={52} />
                 </div>
-                <h3 className="text-base font-semibold text-brand-deep mb-[12px] leading-tight min-h-[4.5rem] flex items-center justify-center">{title}</h3>
+                <h3 className="text-base font-semibold text-brand-deep mb-[12px] leading-tight">{title}</h3>
                 <p className="text-sm text-gray-500">{desc}</p>
               </div>
             ))}
@@ -228,8 +218,8 @@ export default function HomePage() {
             <h2 className="text-white text-[2.1rem] font-bold inline-block">Quality Assurance</h2>
             <div className="w-[60px] h-[3px] bg-white rounded-full mt-3 mb-5" />
             <p className="text-white/85 max-w-[24rem]">
-              We follow strict quality control at every stage to deliver safe, pure and export-quality moringa
-              products to our global clients.
+              We buy only from manufacturers whose licences we verify, and we check the lab report before every
+              dispatch.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-[18px]">
@@ -252,8 +242,8 @@ export default function HomePage() {
             <h2 className="text-[2.3rem] font-bold text-brand-deep">Our Moringa Products</h2>
             <div className="w-[60px] h-[3px] rounded-full mx-auto mt-3 bg-brand-light" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-[28px]">
-            {products.map((p) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[28px]">
+            {productCards.map((p) => (
               <Link
                 key={p.title}
                 href={p.href}
@@ -263,7 +253,7 @@ export default function HomePage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={p.img}
-                    alt={p.title}
+                    alt={p.alt}
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

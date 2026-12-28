@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, Instagram, Linkedin, Facebook, WhatsApp } from "./Icons";
+import { ADDRESS, ENQUIRY_EMAIL, LEGAL_NAME, PARTNER_CERTIFICATIONS, PHONE, PHONE_HREF, registrations, WHATSAPP_HREF } from "@/lib/site";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -7,6 +8,7 @@ const quickLinks = [
   { label: "Products", href: "/products" },
   { label: "Process", href: "/process" },
   { label: "For Bulk Buyers", href: "/#bulk" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -19,15 +21,14 @@ export default function SiteFooter() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo.png" alt="Viraj Agro Naturals" className="h-12 w-auto brightness-0 invert" />
           <p className="text-[0.85rem] mt-4 text-white/70 leading-relaxed">
-            Specialized in premium moringa products exported from India to global markets with quality,
-            integrity and commitment.
+            Moringa sourcing and export from India.
           </p>
           <div className="flex gap-3 mt-5">
             {[
               { Icon: Facebook, href: "https://www.facebook.com/virajnaturals/", label: "Facebook", color: "#1877F2" },
               { Icon: Instagram, href: "https://www.instagram.com/virajagronaturals/", label: "Instagram", color: "#E4405F" },
               { Icon: Linkedin, href: "https://www.linkedin.com/company/viraj-agro-naturals-private-limited", label: "LinkedIn", color: "#0A66C2" },
-              { Icon: WhatsApp, href: "https://wa.me/918737958006", label: "WhatsApp", color: "#25D366" },
+              { Icon: WhatsApp, href: WHATSAPP_HREF, label: "WhatsApp", color: "#25D366" },
             ].map(({ Icon, href, label, color }) => (
               <a
                 key={label}
@@ -56,46 +57,50 @@ export default function SiteFooter() {
           </ul>
         </div>
 
-        {/* Certifications */}
+        {/* Company registrations */}
         <div>
-          <h4 className="text-white text-base font-bold mb-[18px]">Certifications</h4>
+          {registrations.length > 0 && (
+            <>
+              <h4 className="text-white text-base font-bold mb-[18px]">Company Registrations</h4>
+              <ul className="space-y-[11px] text-[0.88rem] text-white/70">
+                {registrations.map((r) => (
+                  <li key={r.label} className="break-words">{r.label}: {r.value}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {PARTNER_CERTIFICATIONS.length > 0 && (
+            <>
+              <h4 className="text-white text-base font-bold mt-6 mb-[18px]">Certifications of our manufacturing partner</h4>
+              <ul className="space-y-[11px] text-[0.88rem] text-white/70">
+                {PARTNER_CERTIFICATIONS.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+                <li>Copies available on request.</li>
+              </ul>
+            </>
+          )}
+          <h4 className="text-white text-base font-bold mb-[18px] [&:not(:first-child)]:mt-6">Policies</h4>
           <ul className="space-y-[11px] text-[0.88rem] text-white/70">
-            <li>APEDA Certified</li>
-            <li>FSSAI Registered</li>
-            <li>IEC Certified</li>
-            <li>USFDA Registered</li>
+            <li><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
+            <li><Link href="/terms" className="hover:text-white">Terms and Conditions</Link></li>
           </ul>
-          <div className="flex gap-2.5 mt-4">
-            {[
-              { src: "/images/apeda.jpg", alt: "APEDA Certified" },
-              { src: "/images/fssai.jpg", alt: "FSSAI Registered" },
-              { src: "/images/iec.png", alt: "IEC Certified" },
-            ].map((b) => (
-              <div
-                key={b.src}
-                className="w-[68px] h-[52px] rounded-xl bg-white flex items-center justify-center p-1.5 shadow-sm overflow-hidden"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={b.src} alt={b.alt} className="max-w-full max-h-full object-contain" />
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Contact */}
         <div>
           <h4 className="text-white text-base font-bold mb-[18px]">Contact Us</h4>
           <div className="flex items-center gap-2.5 text-[0.88rem] mb-[13px]">
-            <Phone size={16} /> <a href="tel:+918737958006" className="hover:text-white">+91 8737958006</a>
+            <Phone size={16} /> <a href={PHONE_HREF} className="hover:text-white">{PHONE}</a>
           </div>
           <div className="flex items-center gap-2.5 text-[0.88rem] mb-[13px]">
             <Mail size={16} />{" "}
-            <a href="mailto:enquiry@virajagronaturals.in" className="hover:text-white">
-              enquiry@virajagronaturals.in
+            <a href={`mailto:${ENQUIRY_EMAIL}`} className="hover:text-white">
+              {ENQUIRY_EMAIL}
             </a>
           </div>
           <div className="flex items-start gap-2.5 text-[0.88rem] mb-[13px]">
-            <MapPin size={16} className="mt-0.5 shrink-0" /> EWS 429 A Double Storey, Barra 2, Kanpur, Uttar Pradesh, India
+            <MapPin size={16} className="mt-0.5 shrink-0" /> {ADDRESS}
           </div>
           <div className="mt-3 rounded-xl overflow-hidden border border-white/15">
             <iframe
@@ -111,7 +116,7 @@ export default function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-[1200px] px-5 py-[18px] flex flex-wrap justify-between gap-2.5 text-[0.8rem] text-white/60">
-          <span>© 2025 Viraj Agro Naturals. All Rights Reserved.</span>
+          <span>© {new Date().getFullYear()} {LEGAL_NAME} All rights reserved.</span>
           <span>Designed by <a href="https://webel.io/" target="_blank" rel="noopener noreferrer" className="hover:text-white underline underline-offset-2">Webelio</a></span>
         </div>
       </div>

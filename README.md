@@ -1,13 +1,13 @@
 # Viraj Agro Naturals — Website
 
 Marketing website for **Viraj Agro Naturals**, an India-based agricultural export
-trading company supplying premium products such as Moringa Powder and Chicory Roots
-to the UK, USA, Australia, and Europe.
+trading company for moringa products.
 
 Built with a modern stack: **Next.js (App Router) · TypeScript · Tailwind CSS · React**.
 
 - **Repository:** https://github.com/Sedawk-Dynamics/viraj-agro-sedawk
-- **Certifications:** APEDA Registered · FSSAI Compliant · IEC Certified
+- **Company details (IEC, GSTIN, CIN, MOQ, emails, founders):** edit `lib/site.ts`
+- **Product specifications, COA values and PDFs:** edit `lib/products.ts`
 
 ## Tech stack
 

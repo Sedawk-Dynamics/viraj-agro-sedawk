@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Send, CheckCircle } from "./Icons";
+import { PHONE } from "@/lib/site";
 
 const field =
   "w-full px-4 py-3 rounded-xl border border-[#E6E8E0] bg-white outline-none transition focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/30";
@@ -45,8 +47,8 @@ export default function ContactForm() {
         </div>
         <h3 className="text-xl font-bold text-brand-deep">Thank You for Your Enquiry!</h3>
         <p className="mt-3 text-gray-500">
-          We have received your message and will get back to you within 24-48 hours. For urgent inquiries,
-          please call us at +91 8737958006.
+          We have received your message and will get back to you within 24 hours. For urgent inquiries,
+          please call us at {PHONE}.
         </p>
       </div>
     );
@@ -96,15 +98,18 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label className={label} htmlFor="continent">Continent *</label>
+          <label className={label} htmlFor="continent">Region *</label>
           <select id="continent" name="continent" required defaultValue="" className={field}>
-            <option value="">Select Continent</option>
+            <option value="">Select Region</option>
             <option>United Kingdom</option>
             <option>United States</option>
+            <option>Canada</option>
             <option>Australia</option>
             <option>Europe</option>
             <option>Middle East</option>
             <option>Asia Pacific</option>
+            <option>Africa</option>
+            <option>Other</option>
           </select>
         </div>
 
@@ -114,8 +119,8 @@ export default function ContactForm() {
             <input id="country" name="country" required placeholder="Your country" className={field} />
           </div>
           <div>
-            <label className={label} htmlFor="state">State *</label>
-            <input id="state" name="state" required placeholder="Your state or province" className={field} />
+            <label className={label} htmlFor="state">State</label>
+            <input id="state" name="state" placeholder="Your state or province" className={field} />
           </div>
         </div>
 
@@ -126,8 +131,7 @@ export default function ContactForm() {
             <option value="moringa-powder">Moringa Leaf Powder</option>
             <option value="dried-leaves">Moringa Dried Leaves</option>
             <option value="tea-cut">Moringa Tea Cut</option>
-            <option value="capsule">Moringa Capsule</option>
-            </select>
+          </select>
         </div>
 
         <div>
@@ -159,6 +163,12 @@ export default function ContactForm() {
           )}
           {submitting ? "Sending..." : "Send Enquiry"}
         </button>
+
+        <p className="text-sm text-gray-500 text-center">
+          By sending this form you agree to our{" "}
+          <Link href="/privacy-policy" className="underline hover:text-brand-deep">Privacy Policy</Link> and{" "}
+          <Link href="/terms" className="underline hover:text-brand-deep">Terms and Conditions</Link>.
+        </p>
 
         {error && (
           <p role="alert" aria-live="polite" className="text-sm text-red-600 text-center">

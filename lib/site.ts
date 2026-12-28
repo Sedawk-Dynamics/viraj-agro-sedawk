@@ -14,9 +14,8 @@ export const PHONE_HREF = "tel:+918737958006";
 export const WHATSAPP_HREF = "https://wa.me/918737958006";
 export const ADDRESS = "EWS 429 A Double Storey, Barra 2, Kanpur, Uttar Pradesh, India";
 
-// Change to "virajagronaturals.com" once every mailbox below works on .com:
-// enquiry@, export@, tarun@, director@
-const EMAIL_DOMAIN: string = "virajagronaturals.in";
+// Mailboxes used on the site: enquiry@, export@, tarun@, director@
+const EMAIL_DOMAIN = "virajagronaturals.com";
 export const email = (mailbox: string) => `${mailbox}@${EMAIL_DOMAIN}`;
 export const ENQUIRY_EMAIL = email("enquiry");
 export const EXPORT_EMAIL = email("export");

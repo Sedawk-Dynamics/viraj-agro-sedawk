@@ -1,63 +1,51 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { ArrowRight, WhatsApp } from "@/components/Icons";
+import { pageMetadata } from "@/lib/metadata";
+import { WHATSAPP_HREF } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Our Process | Farm to Export | Viraj Agro Naturals",
-  description:
-    "From careful farm sourcing to export-ready packaging — discover the step-by-step process behind every Viraj Agro Naturals moringa product.",
-  keywords: [
-    "moringa processing",
-    "moringa manufacturing process",
-    "moringa quality control",
-    "moringa export process",
-    "shade dried moringa",
-    "NABL lab tested moringa",
-    "moringa farm to export",
-  ],
-  alternates: { canonical: "/process" },
-  openGraph: {
-    title: "Our Process | Farm to Export | Viraj Agro Naturals",
-    description:
-      "From farm sourcing to export-ready packaging — the step-by-step process behind every Viraj Agro Naturals moringa product.",
-    url: "https://www.virajagronaturals.com/process",
-    type: "website",
-    images: [{ url: "/images/quality-lab.jpg", width: 1200, height: 630, alt: "Viraj Agro Naturals moringa processing and quality testing" }],
-  },
-};
+export const metadata = pageMetadata({
+  title: "From Order to Export",
+  description: "How an order works with Viraj Agro Naturals, from supplier verification to shipping.",
+  path: "/process",
+});
 
 const steps = [
   {
     n: 1,
-    title: "Sourcing",
-    desc: "We source moringa leaves from trusted, verified farms across India that follow responsible and sustainable cultivation practices. Every farm is evaluated for soil quality, farming methods, and consistency of supply before partnering.",
-    img: "/images/hero-farm.png",
+    title: "Supplier Verification",
+    desc: "We shortlist manufacturers and check their FSSAI licence and certificates before ordering.",
+    img: "/images/moringa-powder.png",
+    alt: "Moringa leaves and moringa leaf powder in a bowl",
   },
   {
     n: 2,
-    title: "Cleaning & Drying",
-    desc: "Freshly harvested leaves are thoroughly cleaned to remove dust and impurities, then shade-dried at controlled temperatures. This gentle process preserves the natural green color, aroma, and heat-sensitive nutrients that high-temperature drying would destroy.",
-    img: "/images/Cleaning%20%26%20Drying.webp",
+    title: "Specification and Sample",
+    desc: "We agree the specification with you and send a sample before the bulk order.",
+    img: "/images/moringa-powder.jpg",
+    alt: "Moringa leaf powder in a bowl",
   },
   {
     n: 3,
-    title: "Grinding",
-    desc: "Dried leaves are finely ground using precision milling equipment to produce a consistent 80–100 mesh powder. The grinding process is designed to retain maximum nutritional value while achieving the fine texture required for food, beverage and pharma applications.",
-    img: "/images/moringa-powder.png",
+    title: "Production",
+    desc: "The manufacturer processes and packs to the agreed specification.",
+    img: "/images/Moringa%20Dried%20Leaves.jpg",
+    alt: "Dried moringa leaves in a bowl",
   },
   {
     n: 4,
-    title: "Quality Check",
-    desc: "Every batch undergoes rigorous quality testing at NABL accredited laboratories — covering moisture content, microbial count, color, mesh size and nutritional profile. Only batches that meet our strict export standards are cleared for packaging.",
-    img: "/images/quality-lab.jpg",
+    title: "Testing and Check",
+    desc: "We check the lab report before dispatch. Third-party inspection on request.",
+    img: "/images/Moringa%20Tea%20Cut.jpg",
+    alt: "Moringa tea cut with a cup of tea",
   },
   {
     n: 5,
-    title: "Packaging & Export",
-    desc: "Cleared products are packed in food-grade export packaging — including HDPE bags, multi-layer kraft bags, and custom private-label options. Complete documentation including COA, phytosanitary certificates, and shipping papers are prepared for smooth international delivery.",
+    title: "Documents and Shipping",
+    desc: "We prepare invoice, packing list, certificate of origin, phytosanitary certificate and lab report, and arrange shipping with freight partners.",
     img: "/images/global-shipping.jpg",
+    alt: "Shipping containers at a port",
   },
 ];
 
@@ -66,12 +54,12 @@ export default function ProcessPage() {
     <>
       <PageHero
         eyebrow="Our Process"
-        title="Farm to"
+        title="From Order to"
         highlight="Export"
-        subtitle="Every Viraj Agro Naturals product follows a rigorous five-step process — from farm sourcing to your doorstep — ensuring consistent quality in every shipment."
+        subtitle="How an order works with Viraj Agro Naturals, from supplier verification to shipping."
       >
         <Link href="/contact" className="btn-white">Request a Quote <ArrowRight size={18} /></Link>
-        <a href="https://wa.me/918737958006" className="btn-ghost-light"><WhatsApp size={18} /> WhatsApp Us</a>
+        <a href={WHATSAPP_HREF} className="btn-ghost-light"><WhatsApp size={18} /> WhatsApp Us</a>
       </PageHero>
 
       {/* Steps — alternating left/right */}
@@ -86,7 +74,7 @@ export default function ProcessPage() {
                   <div className={isEven ? "[direction:ltr]" : ""}>
                     <div className="relative rounded-2xl overflow-hidden shadow-[0_20px_50px_-12px_rgba(20,83,45,0.2)] aspect-[4/3]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={step.img} alt={step.title} className="w-full h-full object-cover" />
+                      <img src={step.img} alt={step.alt} className="w-full h-full object-cover" />
                       <div className="absolute top-4 left-4 w-12 h-12 rounded-full bg-brand-deep text-white flex items-center justify-center text-xl font-extrabold shadow-lg">
                         {step.n}
                       </div>
@@ -124,8 +112,8 @@ export default function ProcessPage() {
               <div className="pointer-events-none absolute -top-16 -right-10 w-72 h-72 rounded-full bg-white/10 blur-3xl" />
               <div className="pointer-events-none absolute -bottom-16 -left-10 w-72 h-72 rounded-full bg-white/10 blur-3xl" />
               <div className="relative">
-                <h2 className="text-3xl md:text-4xl font-bold max-w-3xl mx-auto">Ready to Source Premium Moringa?</h2>
-                <p className="mt-4 text-white/85 max-w-2xl mx-auto">Our export team is ready to discuss your requirements, share samples, and provide competitive pricing for bulk orders.</p>
+                <h2 className="text-3xl md:text-4xl font-bold max-w-3xl mx-auto">Ready to Source Moringa?</h2>
+                <p className="mt-4 text-white/85 max-w-2xl mx-auto">Send us your specification and quantity. Samples are available on request.</p>
                 <div className="mt-8 flex flex-wrap gap-4 justify-center">
                   <Link href="/contact" className="btn-white">Get in Touch <ArrowRight size={18} /></Link>
                   <Link href="/products" className="btn-ghost-light">View Products <ArrowRight size={18} /></Link>

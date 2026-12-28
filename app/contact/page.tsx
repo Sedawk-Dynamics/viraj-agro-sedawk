@@ -1,43 +1,27 @@
-import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import { Phone, Mail, MapPin, Clock, Globe, Shield } from "@/components/Icons";
+import { pageMetadata } from "@/lib/metadata";
+import { ADDRESS, ENQUIRY_EMAIL, EXPORT_EMAIL, PHONE, PHONE_HREF, registrations } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Request a Quote | Viraj Agro Naturals",
-  description:
-    "Contact Viraj Agro Naturals for bulk moringa export inquiries. Request quotes, samples and shipping arrangements via phone, email, or our enquiry form.",
-  keywords: [
-    "contact moringa exporter",
-    "moringa export quote",
-    "bulk moringa inquiry",
-    "moringa supplier contact India",
-    "request moringa samples",
-    "moringa price quote",
-  ],
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact Us | Request a Quote | Viraj Agro Naturals",
-    description:
-      "Contact us for bulk moringa export inquiries — request quotes, samples and shipping arrangements.",
-    url: "https://www.virajagronaturals.com/contact",
-    type: "website",
-    images: [{ url: "/images/moringa-hero.jpg", width: 1200, height: 630, alt: "Contact Viraj Agro Naturals — moringa exporter" }],
-  },
-};
+export const metadata = pageMetadata({
+  title: "Request a Quote",
+  description: "Contact Viraj Agro Naturals for bulk moringa enquiries, quotes, samples and shipping arrangements.",
+  path: "/contact",
+});
 
 const info = [
-  { Icon: Phone, label: "Phone", value: "+91 8737958006", href: "tel:+918737958006" },
-  { Icon: Mail, label: "General Enquiries", value: "enquiry@virajagronaturals.in", href: "mailto:enquiry@virajagronaturals.in" },
-  { Icon: Mail, label: "Export Enquiries", value: "export@virajagronaturals.in", href: "mailto:export@virajagronaturals.in" },
-  { Icon: MapPin, label: "Office Address", value: "EWS 429 A Double Storey, Barra 2, Kanpur, Uttar Pradesh, India" },
+  { Icon: Phone, label: "Phone", value: PHONE, href: PHONE_HREF },
+  { Icon: Mail, label: "General Enquiries", value: ENQUIRY_EMAIL, href: `mailto:${ENQUIRY_EMAIL}` },
+  { Icon: Mail, label: "Export Enquiries", value: EXPORT_EMAIL, href: `mailto:${EXPORT_EMAIL}` },
+  { Icon: MapPin, label: "Office Address", value: ADDRESS },
 ];
 
 const business = [
   { Icon: Clock, label: "Business Hours", value: "Mon - Sat: 9:00 AM - 6:00 PM IST" },
-  { Icon: Globe, label: "Export Markets", value: "We cover almost all major international markets." },
-  { Icon: Shield, label: "GST Number", value: "9AAMCV0085D1Z8" },
+  { Icon: Globe, label: "Export Markets", value: "Enquiries welcome from buyers in all countries. Shipping by sea or air through our freight partners." },
+  ...registrations.map((r) => ({ Icon: Shield, ...r })),
 ];
 
 export default function ContactPage() {
@@ -47,7 +31,7 @@ export default function ContactPage() {
         eyebrow="Get In Touch"
         title="Let's Start Your"
         highlight="Export Journey"
-        subtitle="Ready to source premium moringa products from India? Our team is here to assist you with quotes, samples, and shipping arrangements."
+        subtitle="Contact us for quotes, samples and shipping arrangements."
       />
 
       <section className="bg-white py-[70px]">
@@ -103,10 +87,9 @@ export default function ContactPage() {
 
             <Reveal delay={240}>
               <div className="bg-brand-accent text-white rounded-2xl p-8">
-                <h3 className="text-xl font-bold mb-3">Quick Response Guarantee</h3>
+                <h3 className="text-xl font-bold mb-3">Quick Response</h3>
                 <p className="text-white/85 leading-relaxed">
-                  We understand the importance of timely communication in export business. Our team commits to
-                  responding to all enquiries within 24-48 business hours.
+                  We reply to every enquiry within 24 hours.
                 </p>
                 <div className="mt-6 flex items-center gap-3">
                   <span className="w-3 h-3 rounded-full bg-green-300 animate-pulse" />

@@ -2,6 +2,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ENQUIRY_EMAIL, LAB_REPORT_EVERY_BATCH, MOQ_KG, PHONE, registrations } from "@/lib/site";
+
+const CONTACT = `📞 ${PHONE}\n📧 ${ENQUIRY_EMAIL}`;
+const LAB_LINE = LAB_REPORT_EVERY_BATCH
+  ? "\n\nA lab report from an accredited laboratory is provided for each batch."
+  : "";
 
 function BotIcon({ size = 24, className = "" }: { size?: number; className?: string }) {
   return (
@@ -34,86 +40,86 @@ function getBotReply(input: string): string {
 
   // Products overview
   if (/(product|sell|offer|range|what do you)/i.test(q) && !/(powder|leaf|tea|dried)/i.test(q)) {
-    return "We offer 3 premium moringa products:\n\n🌿 Moringa Leaf Powder\n🍃 Moringa Dried Leaves\n🍵 Moringa Tea Cut\n\nWe also do custom bulk packaging with private label. Ask me about any specific product!";
+    return `We offer 3 moringa products:\n\n🌿 Moringa Leaf Powder\n🍃 Moringa Dried Leaves\n🍵 Moringa Tea Cut\n\nPrivate label and custom packing are available on request.`;
   }
 
   // Moringa Powder
   if (/(powder|leaf powder)/i.test(q)) {
-    return "🌿 Moringa Leaf Powder\n\nFine 80–100 mesh powder, rich dark green color, 100% pure. Ideal for food, beverages, cosmetics and pharma use.\n\n✅ NABL lab tested\n✅ Moisture controlled\n✅ Available in 1 KG to 50 KG bags";
+    return `🌿 Moringa Leaf Powder\n\nFine dark green powder, 80-100 mesh. Used in food, beverage and nutrition products. Standard packing is 25 kg.${LAB_LINE}`;
   }
 
   // Dried Leaves
   if (/(dried leaf|dried leave|whole leaf|moringa leaf)/i.test(q)) {
-    return "🍃 Moringa Dried Leaves\n\nCarefully shade-dried whole moringa leaves. Retains natural green color and full nutritional profile.\n\n✅ Shade dried — no heat damage\n✅ Export grade quality\n✅ Available in bulk quantities";
+    return `🍃 Moringa Dried Leaves\n\nWhole dried moringa leaves, supplied in bulk. Standard packing is 25 kg.${LAB_LINE}`;
   }
 
   // Tea Cut
   if (/(tea|tea cut|infusion|herbal)/i.test(q)) {
-    return "🍵 Moringa Tea Cut\n\nPremium tea-cut leaves perfect for herbal infusions and blends. Aromatic, nutrient-rich and export ready.\n\n✅ Infusion ready\n✅ Aromatic and flavourful\n✅ Available in custom pack sizes";
+    return `🍵 Moringa Tea Cut\n\nCut moringa leaves for teas and herbal blends. Standard packing is 25 kg.${LAB_LINE}`;
   }
 
   // Certifications
   if (/(certif|apeda|fssai|iec|complian|standard|approv)/i.test(q)) {
-    return "We hold the following certifications:\n\n🏅 APEDA Registered Exporter\n🏅 FSSAI Compliant\n🏅 IEC (Import Export Code) Certified\n\nEvery batch comes with a NABL lab-issued Certificate of Analysis (COA) and Phytosanitary Certificate for smooth import clearance worldwide.";
+    return `We are an export trading company. We source from manufacturers whose licences and certificates we verify.${registrations.length ? `\n\nOur company registrations:\n${registrations.map((r) => `${r.label}: ${r.value}`).join("\n")}` : ""}\n\nFor certificate copies, please contact us:\n${CONTACT}`;
   }
 
   // Shipping / Export / Countries
   if (/(ship|export|deliver|country|countries|worldwide|global|international)/i.test(q)) {
-    return "🌍 We ship worldwide!\n\nCurrently exporting to 6+ countries across Europe, USA, Asia, Middle East and beyond.\n\nWe handle:\n✅ Phytosanitary certificates\n✅ Complete export documentation\n✅ Reliable freight solutions\n✅ Door-to-door shipping support";
+    return `🌍 Enquiries are welcome from buyers in all countries. We ship by sea or air through our freight partners, FOB or CIF.\n\nWe arrange the invoice, packing list, certificate of origin, phytosanitary certificate and lab report for each order.`;
   }
 
   // Custom Packaging / Private Label
   if (/(custom|packaging|private label|brand|oem|label)/i.test(q)) {
-    return "📦 Yes, we offer full custom packaging!\n\n✅ Private label with your brand\n✅ Sizes: 1 KG, 5 KG, 10 KG, 25 KG, 50 KG\n✅ Branded outer cartons\n✅ Vacuum-sealed & nitrogen-flushed options\n✅ Retail-ready consumer packs\n✅ Unbranded OEM bulk supply\n\nContact us to discuss your exact requirements.";
+    return `📦 Packing options:\n\n✅ 25 kg food-grade bag\n✅ 50 kg multi-layer paper bag\n✅ Private label and custom sizes on request, subject to supplier capability\n✅ Cartons and pallets as per buyer requirement`;
   }
 
   // Nutrition / protein / vitamins
   if (/(protein|vitamin|nutrition|nutrient|calori|iron|calcium|amino|antioxid|mineral)/i.test(q)) {
-    return "Moringa is one of the most nutrient-dense plants in the world! 🌿\n\nFor detailed nutritional data and our lab-tested Certificate of Analysis (COA), please contact us:\n\n📧 enquiry@virajagronaturals.in\n📞 +91 8737958006\n\nWe'll send you the full nutritional report for any product.";
+    return `Full nutrient values are given in the lab report (COA). To request nutrient data, please contact us:\n\n${CONTACT}`;
   }
 
   // MOQ / Minimum order
   if (/(moq|minimum order|min order|quantity)/i.test(q)) {
-    return "Our MOQ (Minimum Order Quantity) is flexible and depends on the product and packaging type.\n\nFor exact MOQ details and pricing, please reach out:\n\n📞 +91 8737958006\n📧 enquiry@virajagronaturals.in\n💬 WhatsApp us for a quick response!";
+    return `${MOQ_KG ? `Our MOQ is ${MOQ_KG} kg.` : "Please send us the product and quantity you need and we will confirm the MOQ."}\n\n${CONTACT}`;
   }
 
   // Pricing / Cost / Price
   if (/(price|pricing|cost|rate|quote|quotation)/i.test(q)) {
-    return "Pricing depends on the product, quantity and packaging requirements.\n\n📋 For a custom quote:\n✅ Tell us the product\n✅ Your required quantity\n✅ Packaging preference\n\nContact us at:\n📞 +91 8737958006\n📧 enquiry@virajagronaturals.in\n\nWe respond within 24 hours!";
+    return `Pricing depends on the product, quantity and packing. Please send us these details for a quote:\n\n${CONTACT}\n\nWe reply within 24 hours.`;
   }
 
   // Quality / Lab / Testing
   if (/(quality|lab|test|nabl|purity|safe|hygien)/i.test(q)) {
-    return "🔬 Quality is our top priority!\n\nEvery batch goes through:\n✅ NABL accredited lab testing\n✅ Moisture content check\n✅ Microbial count testing\n✅ Nutritional profile analysis\n✅ Color and mesh size verification\n\nOnly batches that pass our strict standards are cleared for export.";
+    return `We buy only from manufacturers whose licences we verify, and we check the lab report before every dispatch. Third-party inspection is available on request.`;
   }
 
   // Order / How to order / Buy
   if (/(order|buy|purchase|how to|get start|sourcing|enquir|inquir)/i.test(q)) {
-    return "Placing an order is easy! 🎉\n\n1️⃣ Tell us your product, quantity & packaging\n2️⃣ We send you pricing & sample availability\n3️⃣ Confirm the order & we begin processing\n4️⃣ Export documentation prepared\n5️⃣ Shipped to your destination\n\n📞 Call: +91 8737958006\n📧 Email: enquiry@virajagronaturals.in\n💬 WhatsApp us for fastest response!";
+    return `How an order works:\n\n1️⃣ We verify the supplier\n2️⃣ We agree the specification and send a sample\n3️⃣ The manufacturer processes and packs\n4️⃣ We check the lab report\n5️⃣ We prepare documents and arrange shipping\n\n${CONTACT}`;
   }
 
   // Contact / Phone / Email / WhatsApp
   if (/(contact|phone|call|email|whatsapp|reach|touch)/i.test(q)) {
-    return "📬 Get in touch with us:\n\n📞 Phone: +91 8737958006\n📧 Email: enquiry@virajagronaturals.in\n💬 WhatsApp: +91 8737958006\n📍 Based in Kanpur, Uttar Pradesh, India\n\nWe typically respond within a few hours!";
+    return `📬 Get in touch with us:\n\n${CONTACT}\n📍 Kanpur, Uttar Pradesh, India\n\nWe reply within 24 hours.`;
   }
 
   // About company
   if (/(about|who are|company|viraj|founded|story)/i.test(q)) {
-    return "🌱 About Viraj Agro Naturals\n\nWe are a specialized Indian exporter of premium moringa products, founded in 2025 and based in Kanpur, Uttar Pradesh.\n\nOur mission is to connect India's finest moringa farms with global buyers — with full quality traceability, proper certifications and reliable export support.\n\n🏅 APEDA | FSSAI | IEC Certified";
+    return `🌱 Viraj Agro Naturals Pvt. Ltd. is an Indian export trading company for moringa products, established in 2025 and based in Kanpur, Uttar Pradesh.\n\nWe source from manufacturers whose licences and certificates we verify, and handle export documentation and shipping.`;
   }
 
   // Greetings
   if (/(hi|hello|hey|good morning|good evening|namaste)/i.test(q)) {
-    return "Hello! 👋 Welcome to Viraj Agro Naturals.\n\nWe are a premium Indian moringa exporter. You can ask me about:\n🌿 Our products\n📦 Custom packaging\n🌍 Export & shipping\n🏅 Certifications\n📞 How to place an order";
+    return `Hello! 👋 Welcome to Viraj Agro Naturals.\n\nYou can ask me about:\n🌿 Our products\n📦 Packing\n🌍 Export and shipping\n📞 How to place an order`;
   }
 
   // Thanks
   if (/(thank|thanks|thank you|thx)/i.test(q)) {
-    return "You're welcome! 😊 Feel free to ask anything else about our moringa products or export services.\n\nFor direct enquiries:\n📞 +91 8737958006\n📧 enquiry@virajagronaturals.in";
+    return `You're welcome! 😊 For direct enquiries:\n${CONTACT}`;
   }
 
   // Default fallback
-  return "I don't have a specific answer for that right now.\n\nPlease contact us and our team will get back to you shortly:\n\n📧 enquiry@virajagronaturals.in\n📞 +91 8737958006\n\nWe typically respond within a few hours!";
+  return `I don't have a specific answer for that. Please contact us:\n\n${CONTACT}\n\nWe reply within 24 hours.`;
 }
 
 let nextId = 10;
@@ -122,7 +128,7 @@ export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     { id: 1, from: "bot", text: "Hello 👋 Welcome to Viraj Agro Naturals!" },
-    { id: 2, from: "bot", text: "Ask me anything about our moringa products, export services, certifications or how to place an order." },
+    { id: 2, from: "bot", text: "Ask me anything about our moringa products, export services or how to place an order." },
   ]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);

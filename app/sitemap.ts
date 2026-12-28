@@ -11,10 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/products/moringa-powder", priority: 0.8, changeFrequency: "monthly" },
     { path: "/products/moringa-dried-leaves", priority: 0.8, changeFrequency: "monthly" },
     { path: "/products/moringa-tea-cut", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/products/moringa-capsule", priority: 0.8, changeFrequency: "monthly" },
     { path: "/about", priority: 0.7, changeFrequency: "monthly" },
     { path: "/process", priority: 0.7, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
+    { path: "/faq", priority: 0.5, changeFrequency: "monthly" },
+    { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
+    { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
   ];
 
   return routes.map(({ path, priority, changeFrequency }) => ({
